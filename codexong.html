@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp 20/10 💐</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at center, #ffe6f0, #fff0f5, #fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  /* Hiệu ứng lung linh nền */
+  .sparkle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 192, 203, 0.8);
+    border-radius: 50%;
+    animation: sparkle 4s linear infinite;
+  }
+  @keyframes sparkle {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(100vh) scale(1); opacity: 0; }
+  }
+
+  /* --- Phần hướng dẫn --- */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .intro-text {
+    font-size: 22px;
+    color: #ff5fa2;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .sticker {
+    width: 45px;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* --- Nút mở thiệp --- */
+  #openCard {
+    background: linear-gradient(90deg, #ff6ba0, #ffa6c9);
+    color: white;
+    font-size: 18px;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  #openCard:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+  }
+
+  /* --- Khung thiệp --- */
+  #card {
+    display: none;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 128, 170, 0.3);
+    padding: 30px;
+    text-align: center;
+    max-width: 400px;
+    animation: fadeIn 0.8s ease;
+    z-index: 5;
+  }
+
+  #card h2 {
+    color: #ff5fa2;
+    margin-bottom: 10px;
+  }
+
+  #card p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Hoa hồng rơi */
+  .rose {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear forwards;
+    z-index: 1;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Tim bay */
+  .heart {
+    position: fixed;
+    bottom: -10px;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 5s linear forwards;
+    z-index: 2;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  /* Nút bật/tắt nhạc */
+  .music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,192,203,0.8);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- Phần ngoài thiệp -->
+<div id="intro" class="intro">
+  <div class="intro-text">
+    Ấn vào mở thiệp đi cậu 😄 
+   
+  </div>
+  <button id="openCard">💌 Mở thiệp 20/10</button>
+</div>
+
+<!-- Nội dung thiệp -->
+<div id="card">
+  <h2>💖 Thiệp chúc 20/10 💖</h2>
+  <p>Quang chúc bạn luôn xinh đẹp, hạnh phúc và tràn ngập yêu thương 🌹<br>
+  Mong mọi điều tốt đẹp nhất sẽ đến với bạn hôm nay và mãi về sau 💐</p>
+</div>
+
+<!-- Nút bật/tắt nhạc -->
+<button class="music-btn" id="musicBtn" title="Bật/Tắt nhạc">🎵</button>
+
+<!-- Nhạc nền -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/09/01/audio_52ad7505cf.mp3?filename=jingle-bells-epic-christmas-138233.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const openBtn = document.getElementById('openCard');
+const intro = document.getElementById('intro');
+const card = document.getElementById('card');
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+
+/* Khi nhấn nút → mở thiệp + phát nhạc + hiệu ứng */
+openBtn.addEventListener('click', () => {
+  intro.style.display = 'none';
+  card.style.display = 'block';
+  startEffects();
+  playMusic();
+});
+
+/* Nút bật/tắt nhạc */
+musicBtn.addEventListener('click', () => {
+  if (musicPlaying) {
+    music.pause();
+    musicPlaying = false;
+    musicBtn.textContent = "🔇";
+  } else {
+    music.play();
+    musicPlaying = true;
+    musicBtn.textContent = "🎵";
+  }
+});
+
+/* Phát nhạc */
+function playMusic() {
+  music.play().then(() => {
+    musicPlaying = true;
+    musicBtn.textContent = "🎵";
+  }).catch(err => {
+    console.log("Trình duyệt cần thao tác người dùng để phát nhạc:", err);
+  });
+}
+
+/* Hoa hồng rơi */
+function createRose() {
+  const rose = document.createElement('div');
+  rose.classList.add('rose');
+  rose.textContent = '🌹';
+  rose.style.left = Math.random() * 100 + 'vw';
+  rose.style.animationDuration = 4 + Math.random() * 4 + 's';
+  document.body.appendChild(rose);
+  setTimeout(() => rose.remove(), 8000);
+}
+
+/* Tim bay */
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.textContent = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = 16 + Math.random() * 20 + 'px';
+  heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+/* Lung linh nền */
+function createSparkle() {
+  const s = document.createElement('div');
+  s.classList.add('sparkle');
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = 3 + Math.random() * 3 + 's';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 4000);
+}
+
+/* Khi thiệp mở → chạy hiệu ứng liên tục */
+function startEffects() {
+  setInterval(createRose, 700);
+  setInterval(createHeart, 500);
+  setInterval(createSparkle, 300);
+}
+</script>
+
+</body>
+</html>
